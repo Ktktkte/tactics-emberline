@@ -1,0 +1,84 @@
+/* Emberline Tactics — layout and HUD styling. Dark war-room theme, readable at a glance. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #14100c;
+  color: #f0e8d8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+#app { width: 1280px; margin: 0 auto; padding: 6px 8px; }
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 6px 10px; background: #241b12; border: 1px solid #4a3a26; border-radius: 6px;
+}
+.title { font-size: 19px; font-weight: 800; color: #ffb347; letter-spacing: 0.5px; white-space: nowrap; }
+.top-info { font-weight: 700; color: #ffe9b0; white-space: nowrap; }
+.objective { flex: 1; color: #d8c9a8; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-actions { display: flex; gap: 8px; }
+button {
+  background: #3a2c1a; color: #ffe9b0; border: 1px solid #6b5433;
+  border-radius: 5px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #54401f; }
+button:focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+#endTurn { background: #8a4b12; border-color: #c97b2e; }
+#endTurn:hover:not(:disabled) { background: #a85c16; }
+
+#layout { display: flex; gap: 8px; margin-top: 8px; }
+aside {
+  width: 190px; flex: none; background: #1e1710; border: 1px solid #3a2c1a;
+  border-radius: 6px; padding: 8px 10px; overflow: hidden;
+}
+#right { width: 440px; }
+aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #c9a86a; margin: 6px 0 4px; }
+aside h2:first-child { margin-top: 0; }
+#turnOrder { display: flex; flex-wrap: wrap; gap: 4px; }
+.order-chip {
+  padding: 3px 7px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #fff;
+  background: #2f6fd0;
+}
+.order-chip.enemy { background: #a83226; }
+.order-chip.sel { outline: 2px solid #fff; }
+.legend { list-style: none; font-size: 11px; line-height: 1.55; color: #d8c9a8; white-space: nowrap; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.sw.plains { background: #7fae62; } .sw.forest { background: #3f7d44; }
+.sw.hills { background: #b09a6a; } .sw.water { background: #3d7ea6; }
+.sw.ruins { background: #8d8578; }
+.glyph { display: inline-block; width: 15px; height: 15px; line-height: 15px; text-align: center;
+  border-radius: 3px; margin-right: 6px; font-size: 10px; font-weight: 800; color: #fff; }
+.glyph.vanguard { background: #2f6fd0; } .glyph.ranger { background: #2f9e6e; } .glyph.mystic { background: #8a5fd0; }
+
+#boardWrap { flex: 1; }
+#board { display: block; width: 528px; height: 352px; background: #222; border: 2px solid #4a3a26; border-radius: 4px; cursor: pointer; }
+#preview {
+  margin-top: 6px; min-height: 22px; padding: 4px 8px; border-radius: 4px;
+  background: transparent; color: #ffe9b0; font-size: 12px;
+}
+#preview.show { background: #2c2113; border: 1px solid #6b5433; }
+
+#unitCard { font-size: 12px; line-height: 1.55; }
+.unit-name { font-size: 14px; font-weight: 800; }
+.unit-name.ally { color: #7db4ff; } .unit-name.enemy { color: #ff8a7a; }
+.unit-stats { color: #ffe9b0; font-weight: 700; }
+.unit-ability { color: #d8c9a8; }
+.unit-state { color: #a89878; }
+#log { height: 120px; overflow-y: auto; font-size: 12px; line-height: 1.5; color: #d8c9a8; }
+#log div { border-bottom: 1px solid #2c2113; padding: 2px 0; }
+#hintbar { margin-top: 6px; color: #a89878; font-size: 11px; text-align: center; }
+
+#endScreen {
+  display: none; position: fixed; inset: 0; background: rgba(10, 6, 3, 0.82);
+  align-items: center; justify-content: center; flex-direction: column; z-index: 20; text-align: center;
+}
+#endScreen.show { display: flex; }
+#endScreen h2 { font-size: 44px; color: #ffb347; letter-spacing: 4px; }
+#endScreen p { font-size: 16px; margin: 8px 0; color: #f0e8d8; }
+#endScreen button { margin-top: 12px; font-size: 16px; padding: 10px 22px; }
+
+#help { display: none; position: fixed; inset: 0; background: rgba(10, 6, 3, 0.8); z-index: 30; align-items: center; justify-content: center; }
+#help.show { display: flex; }
+.help-card { background: #241b12; border: 1px solid #6b5433; border-radius: 8px; padding: 20px 24px; width: 560px; }
+.help-card h2 { color: #ffb347; margin-bottom: 10px; }
+.help-card p, .help-card li { line-height: 1.6; color: #e8dcc0; font-size: 13px; }
+.help-card ul { margin: 10px 0 14px 18px; }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Emberline Tactics — an original turn-based tactics game: grid combat, terrain cover, unit abilities and an enemy force to rout.">
+<title>Emberline Tactics — a turn-based tactics game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="title">🔥 Emberline Tactics</div>
+    <div class="top-info"><span id="turnLabel">Turn 1</span> · <span id="phaseLabel">Your phase</span></div>
+    <div id="objective" class="objective"></div>
+    <div class="top-actions">
+      <button id="helpBtn" title="Help (H)">Help</button>
+      <button id="endTurn" title="End turn (Enter)">End Turn ⏎</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="left">
+      <h2>Turn order</h2>
+      <div id="turnOrder"></div>
+      <h2>Terrain</h2>
+      <ul class="legend">
+        <li><span class="sw plains"></span>Plains — open ground</li>
+        <li><span class="sw forest"></span>Forest — +15 cover, 2 move</li>
+        <li><span class="sw hills"></span>Hills — +10 cover, +1 range</li>
+        <li><span class="sw water"></span>Water — impassable</li>
+        <li><span class="sw ruins"></span>Ruins — +20 cover</li>
+      </ul>
+      <h2>Classes</h2>
+      <ul class="legend">
+        <li><span class="glyph vanguard">V</span>Vanguard — Shield Wall</li>
+        <li><span class="glyph ranger">R</span>Ranger — Aimed Shot</li>
+        <li><span class="glyph mystic">M</span>Mystic — Ember Burst</li>
+      </ul>
+    </aside>
+    <main id="boardWrap">
+      <canvas id="board"></canvas>
+      <div id="preview"></div>
+    </main>
+    <aside id="right">
+      <h2>Selected unit</h2>
+      <div id="unitCard"></div>
+      <h2>Combat log</h2>
+      <div id="log"></div>
+    </aside>
+  </div>
+  <footer id="hintbar">Click a blue unit to select · click a blue tile to move · click a red-ringed enemy to attack · Tab cycles units · 1/2/3 abilities · Enter ends turn · H help</footer>
+</div>
+
+<div id="endScreen"></div>
+
+<div id="help">
+  <div class="help-card">
+    <h2>How to play Emberline Tactics</h2>
+    <p>Command the blue Emberline against the red Ember Horde on a 12×8 battlefield. Rout every enemy unit to win. If all your units fall, the line is lost.</p>
+    <ul>
+      <li><b>Select</b> a unit by clicking it — blue tiles are where it can move, red tiles are its attack range.</li>
+      <li><b>Move</b> by clicking a blue tile, then <b>attack</b> by clicking an enemy inside the red ring. The preview shows expected damage and hit chance before you commit.</li>
+      <li><b>Terrain matters:</b> forests and ruins give cover (attacks against units there are less likely to hit), hills give ranged units +1 range, water blocks movement.</li>
+      <li><b>Abilities (1 / 2 / 3):</b> Vanguard Shield Wall, Ranger Aimed Shot, Mystic Ember Burst (3×3 blast).</li>
+      <li><b>Tab</b> cycles your units, <b>Esc</b> deselects, <b>Enter</b> ends your turn and the enemy phase plays out.</li>
+    </ul>
+    <button id="helpClose">Close</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
